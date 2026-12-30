@@ -1,0 +1,10 @@
+{
+  "name": "Alice — Conselheira do Dia a Dia",
+  "short_name": "Alice",
+  "description": "Sua conselheira do dia a dia para maquiagem, skincare, yoga, dança, looks, cabelo e autocuidado.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf4f8",
+  "theme_color": "#e86f9a",
+  "icons": []
+}

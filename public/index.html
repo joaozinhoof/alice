@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e05a8d">
+  <title>Alice — Sua conselheira do dia a dia</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div id="authScreen" class="auth-screen">
+    <div class="card auth-card">
+      <div class="auth-logo">🌸</div>
+      <h1>Alice</h1>
+      <p class="auth-sub">Sua conselheira do dia a dia para maquiagem, skincare, yoga, dança, looks, cabelo e autocuidado.</p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" type="button">Entrar</button>
+        <button id="tabRegister" type="button">Criar conta</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginIdent">Usuário ou e-mail</label>
+          <input id="loginIdent" type="text" autocomplete="username" placeholder="ex.: maria ou maria@email.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Senha</label>
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        </div>
+        <div id="loginError" class="msg-erro"></div>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label for="regName">Como você quer ser chamada?</label>
+          <input id="regName" type="text" placeholder="Ex.: Maria" required>
+        </div>
+        <div class="field">
+          <label for="regUser">Usuário</label>
+          <input id="regUser" type="text" autocomplete="username" placeholder="ex.: maria" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">E-mail</label>
+          <input id="regEmail" type="email" autocomplete="email" placeholder="maria@email.com" required>
+        </div>
+        <div class="field">
+          <label for="regPass">Senha (mín. 6 caracteres)</label>
+          <input id="regPass" type="password" autocomplete="new-password" minlength="6" placeholder="Crie uma senha" required>
+        </div>
+        <div id="regError" class="msg-erro"></div>
+        <button class="btn btn-primary btn-block" type="submit">Criar minha conta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <button id="btnDrawer" class="icon-btn" title="Conversas">☰</button>
+        <div class="brand-badge">🌸</div>
+        <div>
+          <div style="line-height:1.1">Alice</div>
+          <div id="topSubtitle" style="font-size:11px;color:var(--muted);font-weight:500">Conselheira do dia a dia</div>
+        </div>
+      </div>
+      <button id="btnNewChat" class="btn btn-soft btn-sm" type="button">+ Novo</button>
+    </header>
+
+    <!-- Drawer de Conversas -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="drawer" class="drawer hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Minhas conversas</strong>
+        <button id="btnCloseDrawer" class="icon-btn" type="button">✕</button>
+      </div>
+      <button id="btnDrawerNew" class="btn btn-primary btn-sm btn-block" style="margin-top:10px" type="button">+ Nova conversa</button>
+      <div id="convList" class="conv-list"></div>
+    </aside>
+
+    <main class="views">
+      <!-- CHAT -->
+      <section id="viewChat" class="view view-chat">
+        <div id="chatMessages" class="chat-messages"></div>
+        <div id="quickChips" class="chips"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="chatInput" rows="1" placeholder="Pergunte qualquer coisa pra Alice..."></textarea>
+          <button id="sendBtn" class="send-btn" type="submit" title="Enviar">➤</button>
+        </form>
+      </section>
+
+      <!-- CATEGORIAS -->
+      <section id="viewCategories" class="view hidden">
+        <h2 class="section-title">Em que posso te ajudar hoje?</h2>
+        <div id="catGrid" class="cat-grid"></div>
+        <div id="catDetail" class="card hidden"></div>
+      </section>
+
+      <!-- ROTINAS -->
+      <section id="viewRoutines" class="view hidden">
+        <div class="card" style="margin-bottom:12px">
+          <h2 class="section-title" style="margin-top:0">Meu checklist de autocuidado</h2>
+          <form id="routineForm" style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:8px">
+              <select id="routineCat" style="padding:10px;border-radius:12px;border:1px solid var(--border);background:#fff">
+                <option value="maquiagem">💄 Make</option>
+                <option value="skincare">🧴 Skincare</option>
+                <option value="yoga">🧘‍♀️ Yoga</option>
+                <option value="danca">💃 Dança</option>
+                <option value="looks">👗 Looks</option>
+                <option value="cabelo">✨ Cabelo</option>
+                <option value="autocuidado" selected>🌸 Autocuidado</option>
+              </select>
+              <input id="routineTitle" type="text" placeholder="Nova rotina..." style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border)">
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Adicionar à rotina</button>
+          </form>
+        </div>
+        <div id="routineList"></div>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="viewProfile" class="view hidden">
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+            <div id="profileAvatarBig" style="width:52px;height:52px;border-radius:16px;background:rgba(224,90,141,0.14);display:grid;place-items:center;font-size:28px">🌸</div>
+            <div>
+              <div id="profileNameLabel" style="font-weight:700;font-size:17px"></div>
+              <div id="profileEmailLabel" style="font-size:13px;color:var(--muted)"></div>
+            </div>
+          </div>
+          <div class="emoji-row" id="emojiRow"></div>
+          <div class="field">
+            <label>Seu nome</label>
+            <input id="profName" type="text">
+          </div>
+          <div class="field">
+            <label>Tipo de pele</label>
+            <input id="profPele" type="text" placeholder="Ex.: mista, oleosa, seca, sensível"> 
+          </div>
+          <div class="field">
+            <label>Tipo de cabelo</label>
+            <input id="profCabelo" type="text" placeholder="Ex.: ondulado, cacheado, liso, crespo">
+          </div>
+          <div class="field">
+            <label>Estilo favorito</label>
+            <input id="profEstilo" type="text" placeholder="Ex.: casual chic, comfy, streetwear">
+          </div>
+          <div class="field">
+            <label>Observações para a Alice lembrar</label>
+            <textarea id="profObs" rows="2" placeholder="Ex.: prefiro makes leves e treinos curtos em casa"></textarea>
+          </div>
+          <button id="btnSaveProfile" class="btn btn-primary btn-block" type="button">Salvar perfil</button>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <h3 style="margin:0 0 8px;font-size:15px">Config. da IA (servidor local)</h3>
+          <div id="cfgStatus" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+          <div class="field">
+            <label>Base URL</label>
+            <input id="cfgBaseUrl" type="text" placeholder="https://openrouter.ai/api/v1">
+          </div>
+          <div class="field">
+            <label>Modelo</label>
+            <input id="cfgModelo" type="text" placeholder="ex.: nvidia/nemotron-3.5-super-vl:free">
+          </div>
+          <div class="field">
+            <label>Nova chave da API (opcional)</label>
+            <input id="cfgChave" type="password" placeholder="Deixe em branco para manter a atual">
+          </div>
+          <button id="btnSaveCfg" class="btn btn-soft btn-block" type="button">Salvar config. da IA</button>
+        </div>
+
+        <button id="btnLogout" class="btn btn-danger btn-block" type="button">Sair da conta</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-tab="chat" class="active" type="button"><span class="ico">💬</span>Chat</button>
+      <button data-tab="categories" type="button"><span class="ico">✨</span>Dicas</button>
+      <button data-tab="routines" type="button"><span class="ico">☑️</span>Rotina</button>
+      <button data-tab="profile" type="button"><span class="ico">👤</span>Perfil</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

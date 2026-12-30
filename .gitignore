@@ -1,0 +1,13 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+config.json
+alice.db
+backup_original/
+backup_moonlight/
+instalado.ok
+*.exe
+dist/
+build/
+*.spec

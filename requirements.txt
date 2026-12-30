@@ -1,0 +1,1 @@
+# Alice usa apenas biblioteca padrao do Python 3.12+ (deploy leve e rapido na nuvem)
